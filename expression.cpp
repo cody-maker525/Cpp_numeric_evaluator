@@ -74,8 +74,10 @@ std::string AddExpr::toStr()
     return le + "+" + ri;
 }
 
+// sub expression constructor: gives left and right pointers to binary expression to assign pointers
 SubExpr::SubExpr(Expr *left, Expr *right) : BinaryExpr(left, right) {}
 
+// tostring method for subexpr, create and write full expression with - and left and right child expression
 std::string SubExpr::toStr()
 {
     std::string le = getLeftExpr()->toStr();
@@ -83,8 +85,10 @@ std::string SubExpr::toStr()
     return le + "-" + ri;
 }
 
+// mul expression constructor: gives left and right pointers to binary expression to assign pointers
 MulExpr::MulExpr(Expr *left, Expr *right) : BinaryExpr(left, right) {}
 
+// tostring method for mulexpr, create and write full expression with * and left and right child expression
 std::string MulExpr::toStr()
 {
     std::string le = getLeftExpr()->toStr();
@@ -92,8 +96,10 @@ std::string MulExpr::toStr()
     return le + "*" + ri;
 }
 
+// div expression constructor: gives left and right pointers to binary expression to assign pointers
 DivExpr::DivExpr(Expr *left, Expr *right) : BinaryExpr(left, right) {}
 
+// tostring method for divexpr, create and write full expression with / and left and right child expression
 std::string DivExpr::toStr()
 {
     std::string le = getLeftExpr()->toStr();
@@ -101,8 +107,10 @@ std::string DivExpr::toStr()
     return le + "/" + ri;
 }
 
+// mod expression constructor: gives left and right pointers to binary expression to assign pointers
 ModExpr::ModExpr(Expr *left, Expr *right) : BinaryExpr(left, right) {}
 
+// tostring method for divexpr, create and write full expression with / and left and right child expression
 std::string ModExpr::toStr()
 {
     std::string le = getLeftExpr()->toStr();
@@ -124,11 +132,13 @@ double NumVisitor::visit(AddExpr *ptr)
     return a1 + a2;
 }
 
+// evaluate method for sub expression to visitor and return value of type double
 double SubExpr::eval(Visitor *vis)
 {
     return vis->visit(this);
 }
 
+// method to visit subexpr child nodes, get value and subtract each other
 double NumVisitor::visit(SubExpr *ptr)
 {
     double a1 = ptr->getLeftExpr()->eval(this);
@@ -136,11 +146,13 @@ double NumVisitor::visit(SubExpr *ptr)
     return a1 - a2;
 }
 
+// evaluate method for mul expression to visitor and return value of type double
 double MulExpr::eval(Visitor *vis)
 {
     return vis->visit(this);
 }
 
+// method to visit mulexpr child nodes, get value and multiply together
 double NumVisitor::visit(MulExpr *ptr)
 {
     double a1 = ptr->getLeftExpr()->eval(this);
@@ -148,11 +160,13 @@ double NumVisitor::visit(MulExpr *ptr)
     return a1 * a2;
 }
 
+// evaluate method for div expression to visitor and return value of type double
 double DivExpr::eval(Visitor *vis)
 {
     return vis->visit(this);
 }
 
+// method to visit divexpr child nodes, get value and divide
 double NumVisitor::visit(DivExpr *ptr)
 {
     double a1 = ptr->getLeftExpr()->eval(this);
@@ -160,11 +174,13 @@ double NumVisitor::visit(DivExpr *ptr)
     return a1 / a2;
 }
 
+// evaluate method for mod expression to visitor and return value of type double
 double ModExpr::eval(Visitor *vis)
 {
     return vis->visit(this);
 }
 
+// method to visit modexpr child nodes, get value and modulus
 double NumVisitor::visit(ModExpr *ptr)
 {
     double a1 = ptr->getLeftExpr()->eval(this);
@@ -172,14 +188,19 @@ double NumVisitor::visit(ModExpr *ptr)
     return std::fmod(a1, a2); // used to handle type double with modulus
 }
 
+// evaluate method for const expression to visitor and return value of type double
 double ConstExpr::eval(Visitor *vis)
 {
     return vis->visit(this);
 }
 
+// method to visit constexpr child nodes, get value and modulus
 double NumVisitor::visit(ConstExpr *ptr)
 {
     return ptr->getConstExpr();
 }
 
+// as it is a virtual method for the base class expr, in the class visitor
+//  it must have a body but it doesn't
+// do anything so return 0
 double NumVisitor::visit(Expr *ptr) { return 0; }

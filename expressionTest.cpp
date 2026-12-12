@@ -116,6 +116,7 @@ void Test_Case_6_ConstExpr()
     delete e2;
 }
 
+// test case ptb 1 for testing addition evaluation
 void Test_Case_1_ptB()
 {
 
@@ -139,6 +140,7 @@ void Test_Case_1_ptB()
     delete visitor; // delete to free
 }
 
+// test case ptb 2 for testing subtraction evaluation
 void Test_Case_2_ptB()
 {
 
@@ -162,6 +164,7 @@ void Test_Case_2_ptB()
     delete visitor; // delete to free
 }
 
+// test case ptb 3 for testing multiplication evaluation
 void Test_Case_3_ptB()
 {
 
@@ -184,6 +187,7 @@ void Test_Case_3_ptB()
     delete visitor; // delete to free
 }
 
+// test case ptb 4 for testing division evaluation
 void Test_Case_4_ptB()
 {
 
@@ -206,6 +210,7 @@ void Test_Case_4_ptB()
     delete visitor; // delete to free
 }
 
+// test case ptb 5 for testing moudlus expression evaluation
 void Test_Case_5_ptB()
 {
 
@@ -228,6 +233,7 @@ void Test_Case_5_ptB()
     delete visitor; // delete to free
 }
 
+// test case ptb 6 for testing constant expression evaluation (return value)
 void Test_Case_6_ptB()
 {
 
